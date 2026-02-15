@@ -1,0 +1,605 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="traveling_ethiopia">
+
+    <!-- Physics engine -->
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Plugins -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/>
+
+    <!-- Lighting -->
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 50 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- Ground plane -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>200 200</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>200 200</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.3 0.6 0.3 1</ambient>
+            <diffuse>0.35 0.65 0.35 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!--
+      ============================================================
+      Ethiopian Cities from Figure 5 (Relaxed State Space Graph)
+      Placed on a Cartesian coordinate system.
+
+      Coordinates are approximate, based on relative positions
+      of cities in the figure and rough Ethiopian geography.
+      Scale: ~1 unit = ~50 km
+      ============================================================
+    -->
+
+    <!-- Addis Ababa (origin / center of the map) -->
+    <model name="city_addis_ababa">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.3</radius><length>1.5</length></cylinder></geometry>
+          <pose>0 0 0.75 0 0 0</pose>
+          <material><ambient>0.9 0.2 0.2 1</ambient><diffuse>0.9 0.2 0.2 1</diffuse></material>
+        </visual>
+        <visual name="label">
+          <geometry><box><size>0.01 0.01 0.01</size></box></geometry>
+          <pose>0 0 1.8 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Ambo -->
+    <model name="city_ambo">
+      <static>true</static>
+      <pose>-3 1 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Nekemte -->
+    <model name="city_nekemte">
+      <static>true</static>
+      <pose>-6 2 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Gimbi -->
+    <model name="city_gimbi">
+      <static>true</static>
+      <pose>-8 3 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Dembi Dollo -->
+    <model name="city_dembi_dollo">
+      <static>true</static>
+      <pose>-10 2 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Bedelle -->
+    <model name="city_bedelle">
+      <static>true</static>
+      <pose>-6 0 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Gore -->
+    <model name="city_gore">
+      <static>true</static>
+      <pose>-8 -1 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Gambella -->
+    <model name="city_gambella">
+      <static>true</static>
+      <pose>-10 -1 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Jimma -->
+    <model name="city_jimma">
+      <static>true</static>
+      <pose>-5 -2 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Tepi -->
+    <model name="city_tepi">
+      <static>true</static>
+      <pose>-7 -3 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Bonga -->
+    <model name="city_bonga">
+      <static>true</static>
+      <pose>-6 -3 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Mezan Teferi -->
+    <model name="city_mezan_teferi">
+      <static>true</static>
+      <pose>-7 -4 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Dawro -->
+    <model name="city_dawro">
+      <static>true</static>
+      <pose>-5 -5 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Wolkite -->
+    <model name="city_wolkite">
+      <static>true</static>
+      <pose>-3 -1 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Hossana -->
+    <model name="city_hossana">
+      <static>true</static>
+      <pose>-3 -3 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Worabe -->
+    <model name="city_worabe">
+      <static>true</static>
+      <pose>-2 -2 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Wolaita Sodo -->
+    <model name="city_wolaita_sodo">
+      <static>true</static>
+      <pose>-3 -5 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Hawassa -->
+    <model name="city_hawassa">
+      <static>true</static>
+      <pose>-1 -5 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Shashemene -->
+    <model name="city_shashemene">
+      <static>true</static>
+      <pose>0 -4 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Adama -->
+    <model name="city_adama">
+      <static>true</static>
+      <pose>2 -1 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Matahara -->
+    <model name="city_matahara">
+      <static>true</static>
+      <pose>3 -1 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Buta Jirra -->
+    <model name="city_buta_jirra">
+      <static>true</static>
+      <pose>-1 -2 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Batu -->
+    <model name="city_batu">
+      <static>true</static>
+      <pose>0 -2.5 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Assella -->
+    <model name="city_assella">
+      <static>true</static>
+      <pose>2 -3 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Assasa -->
+    <model name="city_assasa">
+      <static>true</static>
+      <pose>3 -4 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Dodolla -->
+    <model name="city_dodolla">
+      <static>true</static>
+      <pose>2 -5 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Bale -->
+    <model name="city_bale">
+      <static>true</static>
+      <pose>4 -6 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Goba -->
+    <model name="city_goba">
+      <static>true</static>
+      <pose>5 -5 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Sof Oumer -->
+    <model name="city_sof_oumer">
+      <static>true</static>
+      <pose>7 -5 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Kebri Dehar -->
+    <model name="city_kebri_dehar">
+      <static>true</static>
+      <pose>9 -4 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Dega Habur -->
+    <model name="city_dega_habur">
+      <static>true</static>
+      <pose>9 -2 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Gode -->
+    <model name="city_gode">
+      <static>true</static>
+      <pose>10 -6 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Debre Birhan -->
+    <model name="city_debre_birhan">
+      <static>true</static>
+      <pose>1 2 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Awash -->
+    <model name="city_awash">
+      <static>true</static>
+      <pose>4 0 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Chiro -->
+    <model name="city_chiro">
+      <static>true</static>
+      <pose>5 1 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Dire Dawa -->
+    <model name="city_dire_dawa">
+      <static>true</static>
+      <pose>6 1 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Harar -->
+    <model name="city_harar">
+      <static>true</static>
+      <pose>7 1 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Babile -->
+    <model name="city_babile">
+      <static>true</static>
+      <pose>8 0 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Jigjiga -->
+    <model name="city_jigjiga">
+      <static>true</static>
+      <pose>9 0 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Dilla -->
+    <model name="city_dilla">
+      <static>true</static>
+      <pose>-1 -7 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Arba Minch -->
+    <model name="city_arba_minch">
+      <static>true</static>
+      <pose>-3 -8 0 0 0 0</pose>
+      <link name="marker">
+        <visual name="pillar">
+          <geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry>
+          <pose>0 0 0.6 0 0 0</pose>
+          <material><ambient>0.2 0.6 0.9 1</ambient><diffuse>0.2 0.6 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
